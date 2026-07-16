@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+/* ==========================================
+   SentinelX AI — Global Styles & Design System
+   ========================================== */
+
+/* ── CSS Variables ────────────────────────── */
+:root {
+  --sx-bg-primary: #0a0a0f;
+  --sx-bg-secondary: #12121a;
+  --sx-bg-tertiary: #1a1a2e;
+  --sx-bg-card: #16161f;
+  --sx-bg-card-hover: #1e1e2d;
+  --sx-border: #2a2a3d;
+  --sx-border-glow: #ff2d5540;
+  --sx-text-primary: #f0f0f5;
+  --sx-text-secondary: #8b8b9e;
+  --sx-text-muted: #5a5a6e;
+  --sx-red: #ff2d55;
+  --sx-red-glow: #ff2d5560;
+  --sx-cyan: #00d4ff;
+  --sx-cyan-glow: #00d4ff40;
+  --sx-green: #34c759;
+  --sx-orange: #ff6b35;
+  --sx-yellow: #ffcc02;
+  --sx-purple: #a855f7;
+  --sx-gradient-red: linear-gradient(135deg, #ff2d55, #ff6b35);
+  --sx-gradient-cyan: linear-gradient(135deg, #00d4ff, #0ea5e9);
+  --sx-gradient-purple: linear-gradient(135deg, #a855f7, #6366f1);
+  --sx-gradient-dark: linear-gradient(180deg, #0a0a0f, #12121a);
+  --sx-sidebar-width: 260px;
+  --sx-sidebar-collapsed: 72px;
+  --sx-topbar-height: 64px;
+}
+
+/* ── Base ─────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sx-bg-primary);
+  color: var(--sx-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sx-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sx-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4d;
+}
+
+/* ── Glassmorphism ────────────────────────── */
+.glass {
+  background: rgba(22, 22, 31, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--sx-border);
+}
+
+.glass-strong {
+  background: rgba(22, 22, 31, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--sx-border);
+}
+
+/* ── Card Styles ──────────────────────────── */
+.card-sx {
+  background: var(--sx-bg-card);
+  border: 1px solid var(--sx-border);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.card-sx:hover {
+  background: var(--sx-bg-card-hover);
+  border-color: #3a3a4d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card-glow-red {
+  box-shadow: 0 0 20px var(--sx-red-glow), inset 0 0 20px rgba(255, 45, 85, 0.05);
+  border-color: rgba(255, 45, 85, 0.3);
+}
+
+.card-glow-cyan {
+  box-shadow: 0 0 20px var(--sx-cyan-glow), inset 0 0 20px rgba(0, 212, 255, 0.05);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+/* ── Cyber Grid Background ────────────────── */
+.cyber-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Animated Gradient Border ─────────────── */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--sx-red), var(--sx-cyan), var(--sx-purple));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* ── Glow Effects ─────────────────────────── */
+.glow-red {
+  text-shadow: 0 0 10px var(--sx-red-glow), 0 0 30px rgba(255, 45, 85, 0.2);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px var(--sx-cyan-glow), 0 0 30px rgba(0, 212, 255, 0.2);
+}
+
+/* ── Pulse Animation ──────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--sx-red-glow);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--sx-red-glow), 0 0 40px rgba(255, 45, 85, 0.1);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Scan Line Animation ──────────────────── */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scan-line {
+  animation: scan-line 2s linear infinite;
+}
+
+/* ── Typing Cursor ────────────────────────── */
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: '|';
+  animation: blink-cursor 1s step-end infinite;
+  color: var(--sx-cyan);
+}
+
+/* ── Gradient Text ────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #ff2d55, #ff6b35, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00d4ff, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Button Styles ────────────────────────── */
+.btn-sx-primary {
+  background: var(--sx-gradient-red);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sx-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--sx-red-glow);
+}
+
+.btn-sx-secondary {
+  background: transparent;
+  color: var(--sx-text-primary);
+  border: 1px solid var(--sx-border);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-sx-secondary:hover {
+  border-color: var(--sx-cyan);
+  box-shadow: 0 0 15px var(--sx-cyan-glow);
+}
+
+/* ── Status Indicator ─────────────────────── */
+@keyframes status-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot-active {
+  background: var(--sx-green);
+  box-shadow: 0 0 8px rgba(52, 199, 89, 0.5);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+.status-dot-danger {
+  background: var(--sx-red);
+  box-shadow: 0 0 8px rgba(255, 45, 85, 0.5);
+  animation: status-pulse 1s ease-in-out infinite;
+}
+
+.status-dot-warning {
+  background: var(--sx-yellow);
+  box-shadow: 0 0 8px rgba(255, 204, 2, 0.5);
+}
+
+.status-dot-scanning {
+  background: var(--sx-cyan);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+  animation: status-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Shimmer Loading ──────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--sx-bg-card) 0%, var(--sx-bg-tertiary) 50%, var(--sx-bg-card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ── Particle Background for Landing ──────── */
+.particle-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(0, 212, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(255, 45, 85, 0.2), transparent),
+    radial-gradient(2px 2px at 60% 40%, rgba(168, 85, 247, 0.2), transparent),
+    radial-gradient(2px 2px at 80% 80%, rgba(0, 212, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 10% 90%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 90% 10%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(0, 212, 255, 0.1), transparent);
+  animation: float-particles 20s linear infinite;
+}
+
+@keyframes float-particles {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-5%, 5%) rotate(90deg); }
+  50% { transform: translate(5%, -5%) rotate(180deg); }
+  75% { transform: translate(-3%, -3%) rotate(270deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* ── Dashboard Layout ─────────────────────── */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  flex: 1;
+  margin-left: var(--sx-sidebar-width);
+  padding-top: var(--sx-topbar-height);
+  transition: margin-left 0.3s ease;
+}
+
+.dashboard-content.collapsed {
+  margin-left: var(--sx-sidebar-collapsed);
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-left: 0;
+  }
+}
+
+/* ── Recharts Custom ──────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--sx-border);
+  stroke-opacity: 0.3;
+}
+
+.recharts-text {
+  fill: var(--sx-text-secondary);
+  font-size: 12px;
+}
